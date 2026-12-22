@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BelajarPas - Kuis Gaya Belajar</title>
+<meta name="description" content="Jawab 8 pertanyaan singkat dan ketahui apakah gaya belajarmu visual, auditori, atau kinestetik.">
+<style>
+:root{--bg:#f1f5fa;--card:#fff;--ink:#243247;--muted:#6b7a90;--line:#e6ecf4;--field:#f4f7fb;--blue:#0ea5e9;--blue2:#0b8fd4;--grad:linear-gradient(180deg,#38bdf8,#0ea5e9);--info:#d5f0fd;--infoink:#0a5a7e;--shadow:0 2px 14px rgba(36,50,71,.07);--err:#d64545}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1621;--card:#16212f;--ink:#e8eef6;--muted:#9aa9bd;--line:#243346;--field:#1c2a3b;--info:#12384e;--infoink:#a9defa;--shadow:0 2px 14px rgba(0,0,0,.35);--err:#ff8a8a}}
+:root[data-theme="dark"]{--bg:#0e1621;--card:#16212f;--ink:#e8eef6;--muted:#9aa9bd;--line:#243346;--field:#1c2a3b;--info:#12384e;--infoink:#a9defa;--shadow:0 2px 14px rgba(0,0,0,.35);--err:#ff8a8a}
+*{box-sizing:border-box}html{color-scheme:light dark}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Public Sans",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;min-height:100vh}
+.wrap{max-width:680px;margin:0 auto;padding:0 14px 40px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:14px 4px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.3rem;letter-spacing:-.01em}
+.logo{width:36px;height:36px;border-radius:11px;background:var(--grad);display:grid;place-items:center}
+.logo svg{width:20px;height:20px}
+.brand em{font-style:normal;color:var(--blue)}
+.pill{background:var(--grad);color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;font-size:.9rem;font-weight:700;cursor:pointer}
+.theme{margin-left:8px;background:var(--card);color:var(--muted);border:1px solid var(--line)}
+.card{background:var(--card);border-radius:14px;box-shadow:var(--shadow);margin-bottom:16px;overflow:hidden}
+.ch{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line);font-weight:700;font-size:1.1rem}
+.ch svg{width:22px;height:22px;color:var(--ink);flex:none}
+.cb{padding:20px}
+h1{font-size:clamp(1.6rem,6vw,2.1rem);line-height:1.2;margin:0 0 .5em;letter-spacing:-.01em}
+h2{font-size:1.2rem;line-height:1.35;margin:0 0 1rem}
+p{margin:0 0 1rem}.muted{color:var(--muted)}
+.info{background:var(--info);color:var(--infoink);border:1px solid rgba(14,165,233,.25);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+.info b{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:1rem}
+.info svg{width:20px;height:20px}
+.info p{margin:0}
+.filters{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 20px}
+.fb{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--field);border:1px solid var(--line);border-radius:999px;padding:10px 8px;font-weight:600;font-size:.92rem}
+.fb i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}
+.fb svg{width:13px;height:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--grad);color:#fff;border:0;border-radius:10px;padding:12px 22px;font:inherit;font-weight:700;font-size:1rem;cursor:pointer;min-height:48px;box-shadow:0 4px 12px rgba(14,165,233,.3)}
+.btn.red{background:linear-gradient(180deg,#f87171,#ef4444);box-shadow:0 4px 12px rgba(239,68,68,.3)}
+.btn.full{width:100%}
+button:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+button:focus-visible,.opt:focus-within,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.step{display:flex;align-items:center;gap:10px;font-weight:700;margin-bottom:6px}
+.step b{width:26px;height:26px;border-radius:50%;background:var(--field);display:grid;place-items:center;font-size:.85rem}
+.pbar{height:8px;border-radius:5px;background:var(--line);overflow:hidden;margin:10px 0 18px}
+.pbar div{height:100%;width:0;background:var(--grad);border-radius:5px;transition:width .35s ease}
+.q{font-size:1.15rem;font-weight:700;line-height:1.4;margin:0 0 14px}
+.opts{display:grid;gap:10px;margin:0 0 18px}
+.opt{position:relative;display:flex;align-items:center;gap:12px;background:var(--field);border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;cursor:pointer}
+.opt input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.opt b{flex:0 0 28px;height:28px;border-radius:50%;background:var(--card);border:1.5px solid var(--line);display:grid;place-items:center;font-size:.8rem;color:var(--muted)}
+.opt.sel{background:var(--info);border-color:var(--blue)}
+.opt.sel b{background:var(--blue);border-color:var(--blue);color:#fff}
+.actions{display:flex;gap:10px;justify-content:space-between}
+.btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+label.f{display:block;font-weight:700;margin:0 0 6px}
+input[type=text],input[type=email]{width:100%;font:inherit;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--field);color:var(--ink);margin-bottom:14px;min-height:48px}
+.err{color:var(--err);font-size:.9rem;margin:-8px 0 12px;min-height:1.2em}
+.hidden{display:none}
+.sum{border-left:5px solid var(--blue);background:var(--field);border-radius:10px;padding:16px 18px;margin-bottom:16px}
+.mascot{display:block;width:170px;height:170px;margin:0 auto 14px}
+.mascot.sm{width:84px;height:84px;float:right;margin:0 0 6px 10px}
+.sum small{color:var(--muted)}
+.big{font-size:clamp(1.5rem,6vw,1.9rem);font-weight:800;line-height:1.2;margin:.1em 0 .3em}
+.sum p{margin:0}
+.bars{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:12px;padding:12px;box-shadow:var(--shadow)}
+.ico{width:26px;height:26px;border-radius:8px;margin-bottom:8px;opacity:.9}
+.sl{font-size:.85rem;color:var(--muted);font-weight:600}
+.sv{font-size:1.5rem;font-weight:800;line-height:1.2;margin-bottom:6px}
+.track{height:7px;border-radius:4px;background:var(--line);overflow:hidden}
+.fill{height:100%;width:0;border-radius:4px;transition:width .7s ease}
+.tips{padding-left:1.1rem;margin:0 0 1.2rem}.tips li{margin-bottom:.5rem}
+footer{margin-top:10px;font-size:.85rem;color:var(--muted);text-align:center}
+@media (max-width:420px){.bars{grid-template-columns:1fr}.fb{font-size:.85rem}}
+@media (prefers-reduced-motion:reduce){.fill,.pbar div{transition:none}}
+
+body.is-landing{background-image:radial-gradient(900px 380px at 50% -120px,rgba(41,182,246,.28),transparent 70%)}
+#landing .lp-hero{position:relative;overflow:hidden;color:#fff;border-radius:22px;padding:26px 24px;background:linear-gradient(135deg,#27b9f7 0%,#1e88ff 55%,#3a63e8 100%);box-shadow:0 10px 30px rgba(30,136,255,.22)}
+#landing .lp-hero::before,#landing .lp-hero::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.14)}
+#landing .lp-hero::before{width:230px;height:230px;right:-70px;top:-80px}
+#landing .lp-hero::after{width:150px;height:150px;right:70px;bottom:-90px;background:rgba(255,255,255,.1)}
+#landing .lp-hero>*{position:relative;z-index:1}
+#landing .lp-hero h1{color:#fff;font-size:clamp(1.9rem,7vw,2.6rem);line-height:1.12;letter-spacing:-.02em}
+#landing .lp-hero p{color:rgba(255,255,255,.92);max-width:46ch}
+#landing .lp-badge{display:inline-block;background:rgba(255,255,255,.2);border-radius:999px;padding:5px 12px;font-size:.85rem;font-weight:600;margin-bottom:14px}
+#landing .lp-btn{background:#fff;color:#1e88ff;border:0;border-radius:14px;padding:14px 24px;font:inherit;font-weight:800;font-size:1rem;cursor:pointer;min-height:50px;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+#landing .lp-styles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 0}
+#landing .lp-sty{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 8px;text-align:center;font-weight:700;font-size:.92rem;box-shadow:0 10px 30px rgba(30,136,255,.14)}
+#landing .lp-sty span{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;margin:0 auto 8px;color:#fff}
+#landing .lp-sty svg{width:22px;height:22px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 20px}
+.fact{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:12px;padding:10px 6px;text-align:center;box-shadow:var(--shadow)}
+.fact b{display:block;font-size:1.25rem;line-height:1.2}
+.fact span{font-size:.8rem;color:var(--muted);font-weight:600}
+.how{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:10px}
+.how li{display:flex;gap:12px;align-items:flex-start;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.how i{flex:0 0 28px;height:28px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:.85rem}
+.note{font-size:.88rem;color:var(--muted);margin:0 0 16px}
+@media (max-width:420px){.facts{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body class="is-landing">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="siswa" viewBox="0 0 200 200">
+<circle cx="100" cy="100" r="92" fill="var(--info)"/>
+<path d="M42 200Q42 142 100 140Q158 142 158 200Z" fill="#0ea5e9"/>
+<path d="M88 146Q100 158 112 146" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+<rect x="90" y="120" width="20" height="26" rx="8" fill="#e9bf98"/>
+<circle cx="66" cy="98" r="6" fill="#f3cba6"/><circle cx="134" cy="98" r="6" fill="#f3cba6"/>
+<circle cx="100" cy="94" r="34" fill="#f6d3b3"/>
+<path d="M66 92Q62 54 100 52Q138 54 134 92Q126 70 100 70Q74 70 66 92Z" fill="#2b2f3a"/>
+<path d="M63 92Q62 48 100 48Q138 48 137 92" fill="none" stroke="#8b5cf6" stroke-width="6" stroke-linecap="round"/>
+<rect x="56" y="84" width="10" height="24" rx="5" fill="#8b5cf6"/><rect x="134" y="84" width="10" height="24" rx="5" fill="#8b5cf6"/>
+<circle cx="88" cy="98" r="10" fill="#fff" fill-opacity=".55" stroke="#243247" stroke-width="2.5"/>
+<circle cx="112" cy="98" r="10" fill="#fff" fill-opacity=".55" stroke="#243247" stroke-width="2.5"/>
+<path d="M98 98h4" stroke="#243247" stroke-width="2.5"/>
+<circle cx="88" cy="98" r="3" fill="#243247"/><circle cx="112" cy="98" r="3" fill="#243247"/>
+<path d="M91 113Q100 122 109 113" fill="none" stroke="#c2574b" stroke-width="3" stroke-linecap="round"/>
+<circle cx="80" cy="110" r="4.5" fill="#f4a3a0" opacity=".6"/><circle cx="120" cy="110" r="4.5" fill="#f4a3a0" opacity=".6"/>
+<rect x="66" y="150" width="68" height="44" rx="5" fill="#fff" stroke="#0b8fd4" stroke-width="3"/>
+<path d="M100 150v44" stroke="#0b8fd4" stroke-width="3"/><path d="M74 162h18M74 172h14M108 162h18M108 172h14" stroke="#9cc9ee" stroke-width="3" stroke-linecap="round"/>
+<circle cx="64" cy="176" r="8" fill="#f6d3b3"/><circle cx="136" cy="176" r="8" fill="#f6d3b3"/>
+<path d="M30 60l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#f59e0b"/><path d="M170 120l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#f59e0b"/><circle cx="168" cy="52" r="4" fill="#29b6f6"/>
+</symbol></svg>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 21V5"/></svg></div><div>Belajar<em>Pas</em></div></div>
+    <div><span class="pill">Kuis Gratis</span><button class="pill theme" id="themeBtn" type="button" aria-label="Ganti tema terang atau gelap">Tema</button></div>
+  </div>
+  <main>
+    <section id="landing">
+      <div class="lp-hero">
+        <span class="lp-badge">Kuis gratis, 2 menit</span>
+        <h1>Cara belajar yang pas buat kamu</h1>
+        <p>Jawab 8 pertanyaan singkat, lalu lihat gaya belajarmu beserta tips yang bisa langsung dipakai.</p>
+        <button class="lp-btn" id="landingStart" type="button">Mulai kuis</button>
+      </div>
+      <div class="lp-styles" aria-label="Tiga kemungkinan hasil">
+        <div class="lp-sty"><span style="background:#1e88ff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>Visual</div>
+        <div class="lp-sty"><span style="background:#8b5cf6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0116 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></span>Auditori</div>
+        <div class="lp-sty"><span style="background:#0fb5a0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a1.5 1.5 0 013 0v5m0-1.5a1.5 1.5 0 013 0V11m0-1a1.5 1.5 0 013 0v5a6 6 0 01-6 6h-1a6 6 0 01-5-2.7L4 14.5a1.6 1.6 0 012.6-1.8L9 15"/></svg></span>Kinestetik</div>
+      </div>
+    </section>
+    <section id="intro" class="hidden">
+      <div class="card">
+        <div class="ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 00-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0012 3z"/></svg>Kuis Gaya Belajar</div>
+        <div class="cb">
+          <svg class="mascot" viewBox="0 0 200 200" role="img" aria-label="Ilustrasi siswa memegang buku dan memakai headphone"><use href="#siswa"/></svg>
+          <div class="info"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 001 1h2l5 4V6L6 10H4a1 1 0 00-1 1z"/><path d="M16 8a5 5 0 010 8"/></svg>Informasi penting</b><p>Jawab 8 pertanyaan singkat, lalu isi nama dan email untuk melihat hasilmu. Selesai dalam 2 menit.</p></div>
+          <h1>Cara belajar yang pas buat kamu</h1>
+          <p class="muted">Ketahui apakah kamu pelajar visual, auditori, atau kinestetik, lengkap dengan tips yang bisa langsung dipakai.</p>
+          <div class="facts">
+            <div class="fact" style="--c:#1e88ff"><b>8</b><span>Pertanyaan</span></div>
+            <div class="fact" style="--c:#8b5cf6"><b>2</b><span>Menit</span></div>
+            <div class="fact" style="--c:#0fb5a0"><b>3</b><span>Gaya belajar</span></div>
+            <div class="fact" style="--c:#f59e0b"><b>Gratis</b><span>Tanpa daftar</span></div>
+          </div>
+          <h2>Cara kerjanya</h2>
+          <ol class="how">
+            <li><i>1</i><span>Jawab 8 pertanyaan tentang kebiasaan belajarmu. Pilih satu jawaban yang paling sering kamu alami.</span></li>
+            <li><i>2</i><span>Isi nama dan email. Data ini hanya contoh dan tidak disimpan di mana pun.</span></li>
+            <li><i>3</i><span>Lihat gaya belajarmu, persentase tiap gaya, dan tips yang cocok untukmu.</span></li>
+          </ol>
+          <div class="filters" aria-label="Tiga kemungkinan hasil">
+            <div class="fb"><i style="background:#1e88ff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></i>Visual</div>
+            <div class="fb"><i style="background:#8b5cf6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0116 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></i>Auditori</div>
+            <div class="fb"><i style="background:#0fb5a0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a1.5 1.5 0 013 0v5m0-1.5a1.5 1.5 0 013 0V11m0-1a1.5 1.5 0 013 0v5a6 6 0 01-6 6h-1a6 6 0 01-5-2.7L4 14.5a1.6 1.6 0 012.6-1.8L9 15"/></svg></i>Kinestetik</div>
+          </div>
+          <p class="note">Cocok untuk siswa SMA dan mahasiswa. Hasilnya berupa panduan belajar umum, bukan tes psikologi resmi.</p>
+          <button class="btn full" id="startBtn" type="button">Mulai kuis</button>
+        </div>
+      </div>
+    </section>
+    <section id="quiz" class="card hidden" aria-live="polite">
+      <div class="ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 015 0c0 1.7-2.5 2-2.5 4"/><path d="M12 17h.01"/></svg>Pertanyaan</div>
+      <div class="cb">
+        <div class="step"><b id="stepNo">1</b><span id="count"></span></div>
+        <div class="pbar" aria-hidden="true"><div id="progressFill"></div></div>
+        <p class="q" id="qText"></p>
+        <div class="opts" id="opts" role="radiogroup" aria-labelledby="qText"></div>
+        <div class="actions">
+          <button class="btn alt" id="backBtn" type="button">Kembali</button>
+          <button class="btn" id="nextBtn" type="button" disabled>Lanjut</button>
+        </div>
+      </div>
+    </section>
+    <section id="gate" class="card hidden">
+      <div class="ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Satu langkah lagi</div>
+      <div class="cb">
+        <div class="info"><p>Isi nama dan emailmu sebelum hasil muncul. Data ini hanya contoh dan tidak disimpan di mana pun.</p></div>
+        <form id="leadForm" novalidate>
+          <label class="f" for="nama">Nama</label>
+          <input type="text" id="nama" autocomplete="name" placeholder="Contoh: Rina Putri">
+          <div class="err" id="errNama"></div>
+          <label class="f" for="email">Email</label>
+          <input type="email" id="email" autocomplete="email" placeholder="nama@email.com">
+          <div class="err" id="errEmail"></div>
+          <button class="btn full" type="submit">Lihat hasilku</button>
+        </form>
+      </div>
+    </section>
+    <section id="result" class="card hidden" aria-live="polite">
+      <div class="ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>Hasil gaya belajar</div>
+      <div class="cb">
+        <div class="sum" id="rBanner"><svg class="mascot sm" viewBox="0 0 200 200" aria-hidden="true"><use href="#siswa"/></svg><small id="hello"></small><div class="big" id="rTitle"></div><p id="rDesc"></p></div>
+        <div class="bars" id="bars"></div>
+        <h2>Tips belajar untukmu</h2>
+        <ul class="tips" id="tips"></ul>
+        <button class="btn red" id="retryBtn" type="button">Ulangi kuis</button>
+      </div>
+    </section>
+  </main>
+  <footer>BelajarPas adalah produk contoh untuk keperluan tes praktik. Tidak ada data yang disimpan.</footer>
+</div>
+<script>
+(function(){
+  "use strict";
+
+  // Pelacakan: aman dijalankan tanpa Meta Pixel. Jika kode Pixel dipasang di head, event ikut terkirim.
+  function track(name, params){
+    try{
+      if(typeof window.fbq === "function"){ window.fbq("track", name, params || {}); }
+      console.log("[tracking]", name, params || {});
+    }catch(e){}
+  }
+
+  var QUESTIONS = [
+    {q:"Saat belajar hal baru, kamu paling mudah paham lewat...", o:[
+      ["Gambar, diagram, atau video","V"],["Penjelasan lisan atau diskusi","A"],["Langsung mencoba sendiri","K"]]},
+    {q:"Kalau lupa isi sebuah materi, biasanya kamu ingat...", o:[
+      ["Bentuk catatan atau warna di halamannya","V"],["Suara guru saat menjelaskan","A"],["Saat kamu mengerjakan soalnya","K"]]},
+    {q:"Cara mencatat yang paling cocok buatmu adalah...", o:[
+      ["Mind map, tabel, dan stabilo warna-warni","V"],["Merekam suara lalu mendengarkannya lagi","A"],["Mencatat sambil membuat contoh atau praktik","K"]]},
+    {q:"Saat menerima instruksi cara merakit sesuatu, kamu lebih suka...", o:[
+      ["Melihat gambar langkah demi langkah","V"],["Ada yang membacakan langkahnya","A"],["Langsung merakit sambil coba-coba","K"]]},
+    {q:"Suasana belajar yang paling nyaman adalah...", o:[
+      ["Tenang, rapi, dan banyak bahan visual","V"],["Ada musik atau teman diskusi","A"],["Bebas bergerak, boleh berpindah tempat","K"]]},
+    {q:"Kalau harus menghafal, kamu biasanya...", o:[
+      ["Membayangkan gambarnya di kepala","V"],["Mengucapkannya berulang dengan suara","A"],["Menulis atau memperagakannya","K"]]},
+    {q:"Saat bosan di kelas, kamu paling sering...", o:[
+      ["Mencoret-coret atau memperhatikan sekitar","V"],["Mengobrol atau bersenandung pelan","A"],["Menggerakkan kaki atau memainkan pulpen","K"]]},
+    {q:"Cara terbaik untuk memahami materi sulit adalah...", o:[
+      ["Melihat ringkasan bergambar","V"],["Mendengar orang lain menjelaskannya","A"],["Mengerjakan latihan soal berulang kali","K"]]}
+  ];
+
+  var RESULTS = {
+    V:{name:"Visual", color:"#1e88ff", desc:"Kamu paling mudah paham lewat apa yang bisa dilihat: gambar, warna, diagram, dan tata letak yang rapi.",
+       tips:["Ubah catatan menjadi mind map atau tabel berwarna.","Gunakan stabilo dengan satu warna untuk satu jenis informasi.","Tonton video penjelasan sebelum membaca materi panjang.","Tempel ringkasan bergambar di dinding atau meja belajar."]},
+    A:{name:"Auditori", color:"#8b5cf6", desc:"Kamu paling mudah paham lewat suara: penjelasan lisan, diskusi, dan mendengarkan ulang.",
+       tips:["Rekam penjelasan guru, lalu dengarkan lagi saat santai.","Belajar berkelompok dan saling menjelaskan materi.","Bacakan catatanmu dengan suara keras.","Ubah materi menjadi cerita atau singkatan yang mudah diucapkan."]},
+    K:{name:"Kinestetik", color:"#0fb5a0", desc:"Kamu paling mudah paham lewat praktik: mencoba langsung, bergerak, dan mengerjakan sendiri.",
+       tips:["Kerjakan banyak latihan soal, jangan hanya membaca.","Belajar dalam sesi pendek 25 menit, lalu bergerak sebentar.","Peragakan konsep dengan benda di sekitarmu.","Tulis ulang materi dengan kata-katamu sendiri."]}
+  };
+
+  var $ = function(id){ return document.getElementById(id); };
+  var sections = ["landing","intro","quiz","gate","result"];
+  var current = 0, answers = [];
+  var userName = "";
+
+  function show(id){
+    sections.forEach(function(s){ $(s).classList.toggle("hidden", s !== id); });
+    document.body.classList.toggle("is-landing", id === "landing");
+    window.scrollTo({top:0});
+  }
+
+  function renderQuestion(){
+    var item = QUESTIONS[current];
+    $("qText").textContent = item.q;
+    $("stepNo").textContent = current+1; $("count").textContent = "Pertanyaan " + (current+1) + " dari " + QUESTIONS.length;
+    
+    $("progressFill").style.width = ((current+1)/QUESTIONS.length*100) + "%";
+    var box = $("opts"); box.innerHTML = "";
+    item.o.forEach(function(opt, idx){
+      var label = document.createElement("label");
+      label.className = "opt" + (answers[current]===opt[1] ? " sel" : "");
+      var input = document.createElement("input");
+      input.type = "radio"; input.name = "q"; input.value = opt[1];
+      input.checked = answers[current]===opt[1];
+      input.addEventListener("change", function(){
+        answers[current] = opt[1];
+        Array.prototype.forEach.call(box.children, function(c){ c.classList.remove("sel"); });
+        label.classList.add("sel");
+        $("nextBtn").disabled = false;
+      });
+      var badge = document.createElement("b"); badge.textContent = "ABC".charAt(idx);
+      var span = document.createElement("span"); span.textContent = opt[0];
+      label.appendChild(input); label.appendChild(badge); label.appendChild(span); box.appendChild(label);
+    });
+    $("nextBtn").disabled = !answers[current];
+    $("nextBtn").textContent = current === QUESTIONS.length-1 ? "Selesai" : "Lanjut";
+    $("backBtn").style.visibility = current === 0 ? "hidden" : "visible";
+  }
+
+  function score(){
+    var t = {V:0,A:0,K:0};
+    answers.forEach(function(a){ if(a){ t[a]++; } });
+    return t;
+  }
+
+  function renderResult(){
+    var t = score(), max = Math.max(t.V,t.A,t.K);
+    var winners = ["V","A","K"].filter(function(k){ return t[k]===max; });
+    $("hello").textContent = userName ? "Hasil untuk " + userName : "Hasilmu";
+    var title = winners.map(function(k){ return RESULTS[k].name; }).join(" + ");
+    $("rTitle").textContent = winners.length>1 ? "Gaya belajarmu campuran: " + title : "Kamu pelajar " + title;
+    $("rBanner").style.borderLeftColor = RESULTS[winners[0]].color;
+    $("rDesc").textContent = winners.length>1
+      ? "Skormu seimbang, jadi kamu bisa memadukan cara-cara berikut sesuai situasi."
+      : RESULTS[winners[0]].desc;
+    var barsHtml = "";
+    ["V","A","K"].forEach(function(k){
+      var pct = Math.round(t[k]/QUESTIONS.length*100);
+      barsHtml += '<div class="stat" style="--c:' + RESULTS[k].color + '"><div class="ico" style="background:' + RESULTS[k].color + '"></div><div><div class="sl">' + RESULTS[k].name + '</div><div class="sv">' + pct + '%</div><div class="track"><div class="fill" data-w="' + pct + '" style="background:' + RESULTS[k].color + '"></div></div></div></div>';
+    });
+    $("bars").innerHTML = barsHtml;
+    var tipsHtml = "";
+    winners.forEach(function(k){ RESULTS[k].tips.forEach(function(tp){ tipsHtml += "<li>" + tp + "</li>"; }); });
+    $("tips").innerHTML = tipsHtml;
+    show("result");
+    setTimeout(function(){
+      Array.prototype.forEach.call(document.querySelectorAll(".fill"), function(f){ f.style.width = f.getAttribute("data-w") + "%"; });
+    }, 60);
+    track("CompleteRegistration", {content_name:"BelajarPas", status:winners.join("+")});
+  }
+
+  $("landingStart").addEventListener("click", function(){ show("intro"); });
+  $("startBtn").addEventListener("click", function(){
+    current = 0; answers = [];
+    show("quiz"); renderQuestion();
+    track("ViewContent", {content_name:"BelajarPas Kuis"});
+  });
+  $("backBtn").addEventListener("click", function(){ if(current>0){ current--; renderQuestion(); } });
+  $("nextBtn").addEventListener("click", function(){
+    if(!answers[current]){ return; }
+    if(current < QUESTIONS.length-1){ current++; renderQuestion(); window.scrollTo({top:0}); }
+    else { show("gate"); $("nama").focus(); }
+  });
+
+  $("leadForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var nama = $("nama").value.trim(), email = $("email").value.trim();
+    var ok = true;
+    $("errNama").textContent = ""; $("errEmail").textContent = "";
+    if(nama.length < 2){ $("errNama").textContent = "Isi namamu minimal 2 huruf."; ok = false; }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ $("errEmail").textContent = "Format email belum benar. Contoh: nama@email.com"; ok = false; }
+    if(!ok){ return; }
+    userName = nama;
+    track("Lead", {content_name:"BelajarPas Form"});
+    renderResult();
+  });
+
+  $("retryBtn").addEventListener("click", function(){
+    current = 0; answers = []; userName = "";
+    $("nama").value = ""; $("email").value = "";
+    show("intro");
+  });
+
+  $("themeBtn").addEventListener("click", function(){
+    var root = document.documentElement;
+    var dark = root.getAttribute("data-theme") === "dark" ||
+      (!root.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    root.setAttribute("data-theme", dark ? "light" : "dark");
+  });
+
+  track("PageView");
+})();
+</script>
+</body>
+</html>
